@@ -1,0 +1,6 @@
+{
+  "name": "Atelier Rapport BTS",
+  "description": "Visionneuse interactive et espace de révision en direct pour le rapport de stage BTS Électrotechnique — Projet de remise en état des coffrets électriques sur poteaux (Usine 1, UNICI).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

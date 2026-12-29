@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  input,
+  textarea,
+  [contenteditable="true"],
+  .doc-selectable-text,
+  .doc-selectable-text * {
+    user-select: text;
+    -webkit-user-select: text;
+    -webkit-touch-callout: default;
+  }
+
+  img {
+    -webkit-user-drag: none;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbars for document workspace */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.dark-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+}
+
+.dark-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* Smooth calligraphy left-to-right writing motion for the hero feather */
+@keyframes plumeWrite {
+  0% {
+    transform: translate3d(-10px, 2px, 0) rotate(-5deg);
+  }
+  22% {
+    transform: translate3d(-2px, -3px, 0) rotate(2deg);
+  }
+  45% {
+    transform: translate3d(10px, 1px, 0) rotate(6deg);
+  }
+  65% {
+    transform: translate3d(4px, -2px, 0) rotate(-1deg);
+  }
+  84% {
+    transform: translate3d(-6px, 2px, 0) rotate(-6deg);
+  }
+  100% {
+    transform: translate3d(-10px, 2px, 0) rotate(-5deg);
+  }
+}
+
+@keyframes plumeInkTrail {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scaleX(0.75) translateX(-6px);
+  }
+  45% {
+    opacity: 0.85;
+    transform: scaleX(1.15) translateX(6px);
+  }
+}
+
+.animate-plume-write {
+  transform-origin: 18% 88%;
+  animation: plumeWrite 5.4s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+  will-change: transform;
+}
+
+.animate-plume-trail {
+  animation: plumeInkTrail 5.4s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-plume-write,
+  .animate-plume-trail {
+    animation: none;
+  }
+}
+
+
